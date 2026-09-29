@@ -123,7 +123,7 @@ class DataRepository {
       earnings: this.collection('earnings', 'fromDate'), rentals: this.collection('rentals', 'fromDate'),
       purchases: this.collection('purchases', 'date'),
       deposits: this.collection('deposits', 'depositDate').map(row => ({ ...row, depositDate: row.depositDate || row.date })),
-      fixedCosts: this.collection('fixed_costs', 'startYear'), loanInputs: this.collection('loan_inputs', 'effectiveDate'),
+      fixedCosts: this.collection('fixed_costs', 'startYear'), loanInputs: this.collection('loan_inputs', 'effectiveDate').map(row => ({ ...row, weeklyRepayment: Math.round(Number(row.weeklyRepayment || 0)) })),
       statementDailySpend: this.collection('statement_daily_spend', 'spend_date'),
     };
   }
@@ -293,7 +293,7 @@ class CostProjectorApp {
     return !message;
   }
   add(table, record) { record.id = id(); this.data[table].push(record); this.save(); this.render(); }
-  addRate() { const date = document.getElementById('changeDate').value, rate = Number(document.getElementById('changeRate').value || 0); if (!date) return; this.data.loanInputs.push({ id: id(), effectiveDate: date, interestRate: rate, weeklyRepayment: weeklyRepayment(this.settings.loanAmount, rate, this.settings.loanTerm) }); this.save(); this.render(); }
+  addRate() { const date = document.getElementById('changeDate').value, rate = Number(document.getElementById('changeRate').value || 0); if (!date) return; this.data.loanInputs.push({ id: id(), effectiveDate: date, interestRate: rate, weeklyRepayment: Math.round(weeklyRepayment(this.settings.loanAmount, rate, this.settings.loanTerm)) }); this.save(); this.render(); }
   remove(table, recordId) { this.data[table] = this.data[table].filter(row => String(row.id) !== String(recordId)); this.save(); this.render(); }
   saveSettings() { this.settings = { loanStartDate: document.getElementById('loanStartDate').value, loanTerm: Number(document.getElementById('loanTerm').value || 0), loanAmount: Number(document.getElementById('loanAmount').value || 0), interestRate: Number(document.getElementById('interestRate').value || 0) }; Object.entries(this.settings).forEach(([key, value]) => this.repo.setSetting(key, value).catch(error => console.error('Could not save setting', error))); }
   readRow(row) { const table = row.closest('[data-table]').dataset.table, record = this.data[table].find(item => String(item.id) === row.dataset.id); if (!record) return; row.querySelectorAll('[name]').forEach(input => { record[input.name] = input.type === 'checkbox' ? (input.checked ? 1 : 0) : input.type === 'number' ? Number(input.value || 0) : input.value; }); }
