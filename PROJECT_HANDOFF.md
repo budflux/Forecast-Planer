@@ -110,7 +110,11 @@ offset change = wage income
               - included purchases
 ```
 
-Offset is floored at zero. Interest is calculated on:
+When weekly cash would fall below zero, the engine first draws available redraw (measured before that week's repayment), increasing the mortgage balance. Any remainder is flagged as **Unfunded (not spent)** and excluded from cash movement, without debt or carry-forward. Offset remains zero. Planned spending inputs remain unchanged so the user can adjust them; warnings show the excluded amount alongside spending in the quarterly forecast and weekly report, together with redraw used. Affected spending cells have a red background and border for either redraw use or unfunded amounts. The Purchases page also lists unfunded weeks in red warning boxes. Interest includes the additional borrowing. No database changes are required.
+
+Run `node forecast-check.cjs` for redraw funding, exhaustion, interest and no-carry-forward assertions.
+
+Interest is calculated on:
 
 ```text
 max(0, loan balance - offset balance)
