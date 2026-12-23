@@ -130,7 +130,7 @@ The report includes separate **Purchases** and **Weekly Spend** columns. Weekly 
 - Green when below projected spending.
 - Default colour when no historical statement coverage exists or values are equal.
 
-The report table header is sticky.
+The report table header is sticky. The report uses the full available window width inside the existing page padding, without a 1600px cap. Horizontal scrolling remains available when the columns exceed the window width.
 
 Every report generation reads the currently rendered input rows (including purchase checkboxes) and recalculates all forecast results before saving the report snapshot. It uses current application data rather than reloading Supabase and overwriting unsaved inputs. An already-open report remains a snapshot; reopening through the main app regenerates it.
 
