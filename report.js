@@ -9,7 +9,7 @@ const fields = [
   row => money(row.weeklyIncome),
   row => money(row.weeklyRental),
   row => money(Number(row.purchases || 0) - Number(row.weeklyDeposits || 0)),
-  row => `${money(row.weeklySpend)}${row.unfunded ? `<br><strong class="spend-over">Unfunded (not spent): ${money(row.unfunded)}</strong>` : ''}${row.redrawUsed ? `<br>Redraw used: ${money(row.redrawUsed)}` : ''}`,
+  row => `${money(row.weeklySpend)}${row.fundingGap ? `<br>Funding gap (before redraw): ${money(row.fundingGap)}` : ''}${row.unfunded ? `<br><strong class="spend-over">Unfunded (not spent): ${money(row.unfunded)}</strong>` : ''}${row.redrawUsed ? `<br>Redraw used: ${money(row.redrawUsed)}` : ''}`,
   row => row.weeklySurplus == null ? '—' : money(row.weeklySurplus),
   row => money(row.interest),
   row => money(row.principal),
