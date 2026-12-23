@@ -132,6 +132,8 @@ The report includes separate **Purchases** and **Weekly Spend** columns. Weekly 
 
 The report table header is sticky.
 
+Every report generation reads the currently rendered input rows (including purchase checkboxes) and recalculates all forecast results before saving the report snapshot. It uses current application data rather than reloading Supabase and overwriting unsaved inputs. An already-open report remains a snapshot; reopening through the main app regenerates it.
+
 ## Other current behavior
 
 - Interest Cost Per Year and Offset Balance show horizontally scrollable yearly cards through 2035.
